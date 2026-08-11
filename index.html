@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Taylor Shelp | Systems Engineer</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <canvas id="particleCanvas"></canvas>
+
+  <div class="app">
+
+    <header class="topBar">
+
+      <button
+        class="brand navButton active"
+        data-page="home"
+      >
+        TS
+      </button>
+
+      <nav class="navMenu">
+
+        <button
+          class="navButton active"
+          data-page="home"
+        >
+          HOME
+        </button>
+
+        <button
+          class="navButton"
+          data-page="about"
+        >
+          ABOUT
+        </button>
+
+        <button
+          class="navButton"
+          data-page="experience"
+        >
+          EXPERIENCE
+        </button>
+
+        <button
+          class="navButton"
+          data-page="skills"
+        >
+          SKILLS
+        </button>
+
+        <button
+          class="navButton"
+          data-page="projects"
+        >
+          PROJECTS
+        </button>
+
+        <button
+          class="navButton"
+          data-page="resume"
+        >
+          RESUME
+        </button>
+
+        <button
+          class="navButton"
+          data-page="contact"
+        >
+          CONTACT
+        </button>
+
+      </nav>
+
+    </header>
+
+
+    <main class="pageArea">
+
+
+      <!-- HOME -->
+
+      <section
+        class="page active"
+        id="home"
+      >
+
+        <div class="hero">
+
+          <div class="heroGlow"></div>
+
+          <p class="terminalText">
+            &gt; candidate.profile
+          </p>
+
+          <h1>
+            TAYLOR
+            <span>SHELP</span>
+          </h1>
+
+          <p class="jobTitle">
+            SYSTEMS ENGINEER
+          </p>
+
+          <p class="quote">
+            "The person who says it cannot be done should not interrupt the person doing it."
+            <br>
+            Linus Torvalds
+          </p>
+
+          <div class="heroButtons">
+
+            <button
+              class="neonButton pink openPage"
+              data-page="about"
+            >
+              VIEW PROFILE
+            </button>
+
+            <button
+              class="neonButton blue openPage"
+              data-page="contact"
+            >
+              CONTACT
+            </button>
+
+          </div>
+
+          <div class="statusRow">
+
+            <div class="statusItem">
+              <span class="statusLight"></span>
+              AVAILABLE
+            </div>
+
+            <div class="statusItem">
+              MICHIGAN
+            </div>
+
+            <div class="statusItem">
+              MSP EXPERIENCE
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ABOUT -->
+
+      <section
+        class="page"
+        id="about"
+      >
+
+        <div class="contentPage">
+
+          <div class="pageHeading">
+
+            <p>
+              01 / ABOUT
+            </p>
+
+            <h2>
+              Who am I?
+            </h2>
+
+          </div>
+
+          <div class="aboutLayout">
+
+            <div class="glassPanel largeText">
+
+              <p>
+                I'm endlessly curious.
+              </p>
+
+              <p>
+                I read fantasy novels with thousand page worlds, tinker with software because an idea won't leave me alone, lose track of time working through Hack The Box machines, break my Linux installation trying questionable things, and fine tune 3D prints for my friends and family.
+              </p>
+
+              <p>
+                Somehow I always end up learning something I wasn't looking for.
+              </p>
+
+              <p>
+                I like figuring out why things break, learning unfamiliar systems, automating work that should not be done manually, and leaving environments better than I found them.
+              </p>
+
+              <p>
+                Technology just happens to be where I get to turn that curiosity into a career.
+              </p>
+
+            </div>
+
+
+            <div class="sideCards">
+                <div class="profilePhoto">
+
+                <img
+                    src="photo.jpeg"
+                    alt="Taylor Shelp"
+                >
+
+            </div>
+
+              <div class="miniCard">
+
+                <span>
+                  EXPERIENCE
+                </span>
+
+                <strong>
+                  3 YEARS
+                </strong>
+
+                <p>
+                  Managed Service Provider
+                </p>
+
+              </div>
+
+
+              <div class="miniCard">
+
+                <span>
+                  FOCUS
+                </span>
+
+                <strong>
+                  CYBERSECURITY
+                </strong>
+
+                <p>
+                  Digital Forensics, Secure Systems, Network Defense, and Incident Response
+                </p>
+
+              </div>
+
+
+              <div class="miniCard">
+
+                <span>
+                  LOCATION
+                </span>
+
+                <strong>
+                  MICHIGAN
+                </strong>
+
+                <p>
+                  Metro Detroit
+                </p>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- EXPERIENCE -->
+
+      <section
+        class="page"
+        id="experience"
+      >
+
+        <div class="contentPage">
+
+          <div class="pageHeading">
+
+            <p>
+              02 / EXPERIENCE
+            </p>
+
+            <h2>
+              Where I’ve worked.
+            </h2>
+
+          </div>
+
+
+          <div class="experienceGrid">
+
+
+            <article class="experienceCard">
+
+              <div class="experienceTop">
+
+                <div>
+
+                  <p class="experienceCompany">
+                    STACK CYBERSECURITY
+                  </p>
+
+                  <h3>
+                    Systems Engineer
+                  </h3>
+
+                </div>
+
+                <span class="experienceType">
+                  MSP
+                </span>
+
+              </div>
+
+
+              <ul>
+
+                <li>
+                  Administered Microsoft 365, Exchange Online, Teams, Entra ID, Intune, identity, licensing, and endpoint environments.
+                </li>
+
+                <li>
+                  Managed onboarding, offboarding, user provisioning, mailbox permissions, MFA, groups, and access administration.
+                </li>
+
+                <li>
+                  Administered Intune and Windows Autopilot for provisioning, compliance, application deployment, and endpoint management.
+                </li>
+
+                <li>
+                  Used Exchange Online and Microsoft Graph PowerShell to automate administrative work and streamline provisioning.
+                </li>
+
+                <li>
+                  Troubleshot Windows, networking, authentication, cloud services, endpoints, and infrastructure issues.
+                </li>
+
+              </ul>
+
+            </article>
+
+
+            <article class="experienceCard">
+
+              <div class="experienceTop">
+
+                <div>
+
+                  <p class="experienceCompany">
+                    BEST BUY
+                  </p>
+
+                  <h3>
+                    Geek Squad Agent
+                  </h3>
+
+                </div>
+
+                <span class="experienceType">
+                  SUPPORT
+                </span>
+
+              </div>
+
+
+              <ul>
+
+                <li>
+                  Diagnosed hardware, software, operating system, networking, printer, and mobile device issues.
+                </li>
+
+                <li>
+                  Performed operating system installations, repairs, data migrations, and device deployments.
+                </li>
+
+                <li>
+                  Configured new computers, user accounts, software, and connected devices.
+                </li>
+
+                <li>
+                  Worked directly with customers to explain technical problems in a way that made sense.
+                </li>
+
+              </ul>
+
+            </article>
+
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- SKILLS -->
+
+      <section
+        class="page"
+        id="skills"
+      >
+
+        <div class="contentPage">
+
+          <div class="pageHeading">
+
+            <p>
+              03 / SKILLS
+            </p>
+
+            <h2>
+              What I work with.
+            </h2>
+
+          </div>
+
+
+          <div class="skillGrid">
+
+
+            <div class="skillGroup">
+
+              <p class="skillCategory">
+                MICROSOFT
+              </p>
+
+              <span>Microsoft 365</span>
+              <span>Exchange Online</span>
+              <span>Microsoft Teams</span>
+              <span>Entra ID</span>
+              <span>Active Directory</span>
+              <span>Group Policy</span>
+
+            </div>
+
+
+            <div class="skillGroup">
+
+              <p class="skillCategory">
+                ENDPOINTS
+              </p>
+
+              <span>Microsoft Intune</span>
+              <span>Windows Autopilot</span>
+              <span>Windows 10 / 11</span>
+              <span>Windows Server</span>
+              <span>macOS</span>
+              <span>Linux</span>
+
+            </div>
+
+
+            <div class="skillGroup">
+
+              <p class="skillCategory">
+                CLOUD
+              </p>
+
+              <span>Azure</span>
+              <span>AWS</span>
+              <span>Docker</span>
+              <span>REST APIs</span>
+
+            </div>
+
+
+            <div class="skillGroup">
+
+              <p class="skillCategory">
+                NETWORKING
+              </p>
+
+              <span>TCP/IP</span>
+              <span>DNS</span>
+              <span>DHCP</span>
+              <span>VPN</span>
+              <span>SonicWall</span>
+              <span>FortiGate</span>
+
+            </div>
+
+
+            <div class="skillGroup">
+
+              <p class="skillCategory">
+                AUTOMATION
+              </p>
+
+              <span>PowerShell</span>
+              <span>Microsoft Graph</span>
+              <span>Python</span>
+              <span>C#</span>
+              <span>SQL</span>
+
+            </div>
+
+
+            <div class="skillGroup">
+
+              <p class="skillCategory">
+                SECURITY
+              </p>
+
+              <span>Microsoft Defender</span>
+              <span>ThreatLocker</span>
+              <span>Datto EDR</span>
+              <span>Graphus</span>
+              <span>INKY</span>
+              <span>MFA</span>
+
+            </div>
+
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- PROJECTS -->
+
+      <section
+        class="page"
+        id="projects"
+      >
+
+        <div class="contentPage">
+
+          <div class="pageHeading">
+
+            <p>
+              04 / PROJECTS
+            </p>
+
+            <h2>
+              Things I've built.
+            </h2>
+
+          </div>
+
+
+          <div class="projectsGrid">
+
+
+            <article class="projectCard">
+
+              <span class="projectStatus">
+                CURRENT PROJECT
+              </span>
+
+              <h3>
+                HVAC ERP Platform
+              </h3>
+
+              <p>
+                Designing and developing a cloud based multi tenant ERP platform for HVAC contractors with role based access control, modular architecture, customer management, equipment tracking, and backend services.
+              </p>
+
+              <div class="technologyRow">
+
+                <span>C#</span>
+                <span>ASP.NET Core</span>
+                <span>PostgreSQL</span>
+                <span>Docker</span>
+                <span>Git</span>
+                <span>REST APIs</span>
+
+              </div>
+
+            </article>
+
+
+            <article class="projectCard">
+
+              <span class="projectStatus">
+                SECURITY PROJECT
+              </span>
+
+              <h3>
+                Hexaport
+              </h3>
+
+              <p>
+                A lightweight TCP network scanner written in Python using only the standard library. Supports single IPs, CIDR blocks, IP ranges, custom port ranges, multithreaded scanning, and TXT, CSV, and JSON reports.
+              </p>
+
+              <div class="technologyRow">
+
+                <span>Python</span>
+                <span>TCP</span>
+                <span>Networking</span>
+                <span>Multithreading</span>
+                <span>CLI</span>
+                <span>Cybersecurity</span>
+
+              </div>
+
+            </article>
+
+
+            <article class="projectCard">
+
+              <span class="projectStatus">
+                RESEARCH PROJECT
+              </span>
+
+              <h3>
+                Probabilistic Hashcat Prototype
+              </h3>
+
+              <p>
+                Research prototype exploring probabilistic password cracking techniques based on academic research. Includes testing, Docker support, and automated Python code analysis.
+              </p>
+
+              <div class="technologyRow">
+
+                <span>Python</span>
+                <span>Hashcat</span>
+                <span>Docker</span>
+                <span>Password Security</span>
+                <span>Research</span>
+
+              </div>
+
+            </article>
+
+
+            <article class="projectCard">
+
+              <span class="projectStatus">
+                HOME LAB
+              </span>
+
+              <h3>
+                OpenWRT + Hack The Box
+              </h3>
+
+              <p>
+                Personal lab environment for Linux, networking, security, troubleshooting, and infrastructure experimentation. I use OpenWRT for network configuration and Hack The Box for hands on cybersecurity practice.
+              </p>
+
+              <div class="technologyRow">
+
+                <span>OpenWRT</span>
+                <span>Hack The Box</span>
+                <span>Linux</span>
+                <span>Networking</span>
+                <span>VPN</span>
+                <span>Cybersecurity</span>
+
+              </div>
+
+            </article>
+
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- RESUME -->
+
+      <section
+        class="page"
+        id="resume"
+      >
+
+        <div class="contentPage resumePage">
+
+          <div class="pageHeading">
+
+            <p>
+              05 / RESUME
+            </p>
+
+            <h2>
+              Resume.
+            </h2>
+
+          </div>
+
+
+          <div class="resumeViewer">
+
+            <object
+              data="resume.pdf"
+              type="application/pdf"
+              class="resumeObject"
+            >
+
+              <p>
+                Your browser could not display the PDF.
+
+                <a
+                  href="resume.pdf"
+                  target="_blank"
+                >
+                  Open my resume here.
+                </a>
+
+              </p>
+
+            </object>
+
+          </div>
+
+
+          <div class="resumeActions">
+
+            <a
+              href="resume.pdf"
+              target="_blank"
+              class="neonButton pink"
+            >
+              OPEN FULL SCREEN
+            </a>
+
+            <a
+              href="resume.pdf"
+              download
+              class="neonButton blue"
+            >
+              DOWNLOAD PDF
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- CONTACT -->
+
+      <section
+        class="page"
+        id="contact"
+      >
+
+        <div class="contentPage contactPage">
+
+          <div class="pageHeading">
+
+            <p>
+              06 / CONTACT
+            </p>
+
+            <h2>
+              Let’s talk.
+            </h2>
+
+          </div>
+
+
+          <p class="contactIntro">
+            I don't claim to know everything. I do promise I'll do everything I can to figure it out.
+          </p>
+
+
+          <div class="contactGrid">
+
+
+            <a
+              class="contactCard"
+              href="mailto:contact.tps@proton.me"
+            >
+
+              <span>
+                EMAIL
+              </span>
+
+              <strong>
+                contact.tps@proton.me
+              </strong>
+
+            </a>
+
+
+            <a
+              class="contactCard"
+              href="https://github.com/hexashadee"
+              target="_blank"
+              rel="noreferrer"
+            >
+
+              <span>
+                GITHUB
+              </span>
+
+              <strong>
+                github.com/hexashadee
+              </strong>
+
+            </a>
+
+            <div class="contactGrid"></div>
+            <a
+            class="contactCard"
+            href="https://www.linkedin.com/in/taylor-paige-0a95b0382/
+            target="_blank"
+            rel="noreferrer"
+            >
+            <span>
+                LINKEDIN
+            </span>
+
+            <strong>
+                linkedin.com/in/taylor-paige-0a95b0382
+            </strong>
+            </a>
+
+
+            <a
+              class="contactCard"
+              href="tel:+13138887407"
+            >
+
+              <span>
+                PHONE
+              </span>
+
+              <strong>
+                313 888 7407
+              </strong>
+
+            </a>
+
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+    </main>
+
+  </div>
+
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>

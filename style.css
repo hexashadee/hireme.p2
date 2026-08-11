@@ -1,0 +1,1046 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background: #05040a;
+  color: #ffffff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+#particleCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 18% 30%,
+      rgba(255, 0, 189, 0.12),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 82% 65%,
+      rgba(0, 222, 255, 0.10),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 55% 90%,
+      rgba(125, 44, 255, 0.12),
+      transparent 38%
+    );
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  padding: 18px;
+}
+
+.topBar {
+  height: 72px;
+  width: min(1180px, calc(100% - 36px));
+
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 22px;
+
+  background: rgba(10, 8, 17, 0.72);
+
+  backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 0 35px rgba(255, 0, 195, 0.06),
+    inset 0 0 30px rgba(255, 255, 255, 0.015);
+}
+
+.brand {
+  width: 44px;
+  height: 44px;
+
+  flex: 0 0 44px;
+
+  padding: 0;
+
+  border-radius: 50%;
+
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  background: rgba(255, 255, 255, 0.02);
+
+  border: 1px solid #ff22d3;
+
+  box-shadow:
+    0 0 10px rgba(255, 34, 211, 0.55),
+    0 0 28px rgba(255, 34, 211, 0.22);
+}
+
+.navMenu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navButton {
+  padding: 9px 12px;
+
+  border: 0;
+  border-radius: 9px;
+
+  color: #9793a8;
+
+  background: transparent;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  letter-spacing: 0.12em;
+
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.navButton:hover {
+  color: #ffffff;
+}
+
+.navButton.active:not(.brand) {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(12, 9, 19, 0.16),
+      rgba(6, 8, 15, 0.10)
+    );
+
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 65, 217, 0.25),
+    0 0 15px rgba(255, 0, 199, 0.08);
+}
+
+.pageArea {
+  width: min(1180px, calc(100% - 36px));
+
+  height: calc(100vh - 126px);
+
+  margin: 18px auto 0;
+}
+
+.page {
+  display: none;
+
+  width: 100%;
+  height: 100%;
+}
+
+.page.active {
+  display: flex;
+
+  animation: pageIn 350ms ease both;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  overflow: hidden;
+}
+
+.heroGlow {
+  position: absolute;
+
+  width: 600px;
+  height: 300px;
+
+  left: 50%;
+  top: 50%;
+
+  transform: translate(-50%, -55%);
+
+  background:
+    radial-gradient(
+      ellipse,
+      rgba(255, 0, 197, 0.11),
+      transparent 62%
+    );
+
+  filter: blur(20px);
+
+  pointer-events: none;
+}
+
+.terminalText {
+  position: relative;
+
+  margin: 0 0 14px;
+
+  color: #00e5ff;
+
+  font-family: "Courier New", monospace;
+
+  font-size: 12px;
+
+  letter-spacing: 0.18em;
+
+  text-shadow:
+    0 0 10px rgba(0, 229, 255, 0.6);
+}
+
+.hero h1 {
+  position: relative;
+
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(72px, 11vw, 144px);
+
+  line-height: 0.82;
+
+  letter-spacing: -0.075em;
+
+  text-shadow:
+    0 0 8px rgba(255, 255, 255, 0.20),
+    0 0 18px rgba(255, 25, 210, 0.42),
+    0 0 46px rgba(160, 55, 255, 0.22);
+}
+
+.hero h1 span {
+  color: #ff33d3;
+
+  text-shadow:
+    0 0 8px rgba(255, 51, 211, 0.75),
+    0 0 24px rgba(255, 51, 211, 0.42);
+}
+
+.jobTitle {
+  margin: 26px 0 0;
+
+  color: #e1ddeb;
+
+  font-size: 15px;
+  font-weight: 600;
+
+  letter-spacing: 0.48em;
+}
+
+.quote {
+  max-width: 720px;
+
+  margin: 30px auto 0;
+
+  color: #aaa5b6;
+
+  font-family: Georgia, serif;
+
+  font-size: clamp(17px, 2vw, 22px);
+
+  font-style: italic;
+
+  line-height: 1.6;
+}
+
+.heroButtons {
+  display: flex;
+  gap: 12px;
+
+  margin-top: 32px;
+}
+
+.neonButton {
+  padding: 12px 20px;
+
+  color: #ffffff;
+
+  background: rgba(255, 255, 255, 0.02);
+
+  border-radius: 10px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 0.13em;
+
+  text-decoration: none;
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.neonButton:hover {
+  transform: translateY(-2px);
+}
+
+.neonButton.pink {
+  border: 1px solid rgba(255, 36, 211, 0.72);
+
+  box-shadow:
+    0 0 14px rgba(255, 36, 211, 0.14);
+}
+
+.neonButton.pink:hover {
+  background: rgba(255, 36, 211, 0.09);
+
+  box-shadow:
+    0 0 24px rgba(255, 36, 211, 0.30);
+}
+
+.neonButton.blue {
+  border: 1px solid rgba(0, 226, 255, 0.60);
+
+  box-shadow:
+    0 0 14px rgba(0, 226, 255, 0.10);
+}
+
+.neonButton.blue:hover {
+  background: rgba(0, 226, 255, 0.07);
+
+  box-shadow:
+    0 0 24px rgba(0, 226, 255, 0.24);
+}
+
+.statusRow {
+  display: flex;
+  gap: 24px;
+
+  margin-top: 38px;
+
+  color: #706d7c;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+}
+
+.statusItem {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.statusLight {
+  width: 6px;
+  height: 6px;
+
+  border-radius: 50%;
+
+  background: #ff35d2;
+
+  box-shadow:
+    0 0 8px #ff35d2;
+}
+
+.contentPage {
+  width: 100%;
+  height: 100%;
+
+  padding: 44px 46px;
+
+  overflow-y: auto;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-radius: 22px;
+
+background: transparent;
+
+  backdrop-filter: blur(2px);
+
+  box-shadow:
+    inset 0 0 60px rgba(255, 255, 255, 0.01);
+}
+
+.pageHeading {
+  margin-bottom: 32px;
+}
+
+.pageHeading p {
+  margin: 0 0 8px;
+
+  color: #ff2dce;
+
+  font-family: "Courier New", monospace;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.2em;
+}
+
+.pageHeading h2 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: clamp(36px, 5vw, 58px);
+
+  letter-spacing: -0.045em;
+}
+
+.aboutLayout {
+  display: grid;
+
+  grid-template-columns: 1.6fr 0.7fr;
+
+  gap: 18px;
+}
+
+.glassPanel,
+.miniCard,
+.experienceCard,
+.skillGroup,
+.projectCard,
+.contactCard {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  background:
+    rgba(255, 255, 255, 0.012);
+
+  border-radius: 16px;
+}
+
+.glassPanel {
+  padding: 30px;
+}
+
+.largeText p {
+  margin: 0 0 22px;
+
+  color: #c2bdcb;
+
+  font-size: 16px;
+
+  line-height: 1.85;
+}
+
+.largeText p:last-child {
+  margin-bottom: 0;
+}
+
+.sideCards {
+  display: grid;
+  gap: 12px;
+}
+
+.profilePhoto{
+
+    width:100%;
+
+    overflow:hidden;
+
+    border-radius:18px;
+
+    margin-bottom:20px;
+
+    border:1px solid rgba(255,255,255,.10);
+
+    background:rgba(255,255,255,.02);
+
+    box-shadow:
+        0 0 30px rgba(255,42,207,.12);
+
+}
+
+.profilePhoto img{
+
+    display:block;
+
+    width:100%;
+
+    aspect-ratio:1/1;
+
+    object-fit:cover;
+
+}
+
+.miniCard {
+  padding: 20px;
+}
+
+.miniCard span {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #00dffb;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.16em;
+}
+
+.miniCard strong {
+  color: #ffffff;
+
+  font-size: 22px;
+}
+
+.miniCard p {
+  margin: 7px 0 0;
+
+  color: #777382;
+
+  font-size: 12px;
+}
+
+.experienceGrid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 18px;
+}
+
+.experienceCard {
+  padding: 28px;
+}
+
+.experienceTop {
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  margin-bottom: 24px;
+}
+
+.experienceCompany {
+  margin: 0 0 6px;
+
+  color: #ff35d3;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+}
+
+.experienceCard h3 {
+  margin: 0;
+
+  color: #ffffff;
+
+  font-size: 25px;
+}
+
+.experienceType {
+  align-self: flex-start;
+
+  padding: 6px 9px;
+
+  color: #00def8;
+
+  border: 1px solid rgba(0, 222, 248, 0.22);
+
+  border-radius: 7px;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.12em;
+}
+
+.experienceCard ul {
+  margin: 0;
+
+  padding-left: 18px;
+}
+
+.experienceCard li {
+  margin: 12px 0;
+
+  color: #aaa6b4;
+
+  font-size: 13px;
+
+  line-height: 1.55;
+}
+
+.experienceCard li::marker {
+  color: #ff35d3;
+}
+
+.skillGrid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 14px;
+}
+
+.skillGroup {
+  padding: 20px;
+}
+
+.skillCategory {
+  margin: 0 0 16px;
+
+  color: #00def8;
+
+  font-size: 9px;
+  font-weight: 700;
+
+  letter-spacing: 0.18em;
+}
+
+.skillGroup span {
+  display: inline-block;
+
+  margin: 0 6px 8px 0;
+
+  padding: 7px 9px;
+
+  color: #c5c0ce;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  border-radius: 7px;
+
+  font-size: 11px;
+
+  background: rgba(255, 255, 255, 0.018);
+}
+
+.skillGroup span:hover {
+  color: #ffffff;
+
+  border-color: rgba(255, 45, 206, 0.40);
+
+  box-shadow:
+    0 0 12px rgba(255, 45, 206, 0.10);
+}
+
+.projectCard {
+  display: grid;
+
+  grid-template-columns: 1.2fr 0.8fr;
+
+  gap: 30px;
+
+  padding: 32px;
+}
+
+.projectStatus {
+  color: #ff34d2;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  letter-spacing: 0.17em;
+}
+
+.projectText h3 {
+  margin: 12px 0 18px;
+
+  color: #fdfbfa;
+
+  font-size: 34px;
+}
+
+.projectText p {
+  color: #fcfefb;
+
+  line-height: 1.7;
+}
+
+.technologyRow {
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  margin-top: 24px;
+}
+
+.technologyRow span {
+  padding: 7px 9px;
+
+  color: #c9c5d0;
+
+  border: 1px solid rgba(0, 225, 255, 0.14);
+
+  border-radius: 7px;
+
+  font-size: 10px;
+}
+
+.projectTerminal {
+  overflow: hidden;
+
+  align-self: stretch;
+
+  color: #cfcbd6;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  border-radius: 12px;
+
+  background: rgba(0, 0, 0, 0.34);
+}
+
+.terminalHeader {
+  display: flex;
+
+  gap: 6px;
+
+  padding: 10px;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.terminalHeader span {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #3a3742;
+}
+
+.terminalHeader span:first-child {
+  background: #ff35d2;
+}
+
+.terminalHeader span:nth-child(2) {
+  background: #8c45ff;
+}
+
+.terminalHeader span:nth-child(3) {
+  background: #00dff9;
+}
+
+.projectTerminal pre {
+  margin: 0;
+
+  padding: 24px;
+
+  color: #a7f6ff;
+
+  font-family: "Courier New", monospace;
+
+  font-size: 12px;
+
+  line-height: 1.8;
+}
+
+.contactPage {
+  display: flex;
+
+  flex-direction: column;
+
+  justify-content: center;
+}
+
+.contactIntro {
+  max-width: 700px;
+
+  margin: 0 0 30px;
+
+  color: #aaa6b4;
+
+  font-size: 17px;
+
+  line-height: 1.7;
+}
+
+.contactGrid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 14px;
+}
+
+.contactCard {
+  padding: 22px;
+
+  text-decoration: none;
+
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.contactCard:hover {
+  transform: translateY(-3px);
+
+  border-color: rgba(255, 40, 208, 0.30);
+
+  box-shadow:
+    0 0 22px rgba(255, 40, 208, 0.08);
+}
+
+.contactCard span {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: #f800c2;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: 0.15em;
+}
+
+.contactCard strong {
+  color: #f5fafa;
+
+  font-size: 15px;
+}
+
+
+/* RESUME */
+
+.resumePage {
+  display: flex;
+  flex-direction: column;
+}
+
+.resumeViewer {
+  width: 100%;
+
+  flex: 1;
+
+  min-height: 500px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.10);
+
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 28px rgba(255, 45, 206, 0.10);
+}
+
+.resumeObject {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  min-height: 500px;
+
+  border: 0;
+
+  background: #ffffff;
+}
+
+.resumeFrame {
+  width: 100%;
+
+  flex: 1;
+
+  min-height: 500px;
+
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 255, 255, 0.10);
+
+  border-radius: 14px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 0 28px rgba(255, 45, 206, 0.10);
+}
+
+.resumeFrame iframe {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  min-height: 500px;
+
+  border: 0;
+
+  background: #ffffff;
+}
+
+.resumeActions {
+  display: flex;
+
+  gap: 12px;
+
+  margin-top: 16px;
+
+  flex-wrap: wrap;
+}
+
+
+@media (max-width: 900px) {
+
+  .navMenu {
+    gap: 2px;
+  }
+
+  .navButton {
+    padding: 8px 7px;
+
+    font-size: 9px;
+  }
+
+  .aboutLayout,
+  .experienceGrid,
+  .projectCard {
+    grid-template-columns: 1fr;
+  }
+
+  .skillGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .contactGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@media (max-width: 650px) {
+
+  .app {
+    padding: 8px;
+  }
+
+  .topBar {
+    width: 100%;
+
+    height: auto;
+
+    min-height: 66px;
+
+    padding: 9px 12px;
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .navMenu {
+    width: 100%;
+
+    overflow-x: auto;
+
+    justify-content: flex-start;
+  }
+
+  .navButton {
+    flex: 0 0 auto;
+  }
+
+  .pageArea {
+    width: 100%;
+
+    height: calc(100vh - 94px);
+
+    margin-top: 10px;
+  }
+
+  .contentPage {
+    padding: 26px 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(58px, 21vw, 100px);
+  }
+
+  .jobTitle {
+    letter-spacing: 0.26em;
+  }
+
+  .statusRow {
+    gap: 12px;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+  }
+
+  .skillGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .resumeViewer,
+  .resumeFrame {
+    min-height: 420px;
+  }
+
+  .resumeObject,
+  .resumeFrame iframe {
+    min-height: 420px;
+  }
+}
